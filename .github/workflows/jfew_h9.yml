@@ -27,3 +27,6 @@ jobs:
           RECEIVER_TOKEN: ${{ secrets.RECEIVER_TOKEN }}
           REMOTE_TEMPLATE: ${{ vars.REMOTE_TEMPLATE }}
           LOOKBACK_HOURS: "6"
+          # Sementara: FTP JAXA P-Tree dihentikan sejak 18 Nov 2026.
+          # Hapus baris ini setelah P-Tree aktif lagi agar gagal login kembali terlihat.
+          PTREE_OUTAGE: "1"
