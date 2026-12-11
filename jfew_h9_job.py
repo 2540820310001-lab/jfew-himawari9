@@ -221,6 +221,13 @@ if __name__ == "__main__":
     try:
         res = job()
     except Exception as e:  # noqa
+        # Sementara: server FTP JAXA P-Tree dihentikan sejak 18 Nov 2026 (pembobolan sistem JAXA).
+        # Selama PTREE_OUTAGE=1 di workflow, gagal login FTP tidak dihitung sebagai run gagal.
+        # Hapus PTREE_OUTAGE dari jfew_h9.yml setelah JAXA mengaktifkan P-Tree lagi.
+        if os.environ.get("PTREE_OUTAGE") == "1" and "Login FTP JAXA gagal" in str(e):
+            print("DILEWATI: server FTP JAXA P-Tree belum bisa dihubungi (%s)" % e)
+            gh_annotation("warning", "FTP JAXA P-Tree mati sejak 18 Nov 2026, run dilewati | " + str(e))
+            sys.exit(0)
         print("GAGAL: %s: %s" % (type(e).__name__, e))
         traceback.print_exc(file=sys.stdout)
         gh_annotation("error", "Berhenti di " + LAST_STEP["text"] +
